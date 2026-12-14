@@ -27,6 +27,15 @@ class SyncOptions:
     # If False, never prompt and raise exceptions instead of printing errors and exiting. Only the command line
     # uses it: sync() always runs non-interactively.
     interactive: bool = True
+    # The changelog command and its filters: only fetch and show the layer changelog for the time range from
+    # since to until, without a sync. Only the command line uses them: sync() ignores them, and
+    # fetch_layer_changelog() takes them as arguments.
+    changelog: bool = False
+    since: Optional[datetime] = None
+    until: Optional[datetime] = None
+    breaking_only: bool = False
+    kinds: Optional[List[str]] = None
+    layer_ids: Optional[List[int]] = None
 
 
 @dataclass

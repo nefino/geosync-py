@@ -13,6 +13,7 @@ from .journal import Journal
 from .layer_changelog import (
     record_layer_changes_since_last_run,
     record_successful_geosync_completion,
+    show_layer_changelog,
 )
 from .local_file_check import mark_outdated_local_files
 from .options import AnalysisInfo, SyncOptions, SyncResult, set_options
@@ -35,7 +36,17 @@ def sync(options: Optional[SyncOptions] = None) -> SyncResult:
     prompts and raises errors instead of exiting, so it needs an existing configuration. Logging is left to the
     caller.
     """
-    options = dataclasses.replace(options or SyncOptions(), interactive=False)
+    options = dataclasses.replace(
+        options or SyncOptions(),
+        interactive=False,
+        # the changelog command belongs to the command line and to fetch_layer_changelog()
+        changelog=False,
+        since=None,
+        until=None,
+        breaking_only=False,
+        kinds=None,
+        layer_ids=None,
+    )
     client, known_analyses, synced_analyses, tracked = _run(options)
     return summarize(client, known_analyses, synced_analyses, tracked)
 
@@ -166,8 +177,12 @@ def main() -> None:
     package_logger.setLevel(logging.INFO)
 
     try:
-        # not sync(): the command line may prompt, and sends no summary request
-        _run(options)
+        if options.changelog:
+            # only reads the changelog: no sync, and the journal stays as it is
+            show_layer_changelog(options)
+        else:
+            # not sync(): the command line may prompt, and sends no summary request
+            _run(options)
     except Exception as e:
         log.error(f'Fatal error: {e}')
         raise

@@ -10,6 +10,7 @@ import os
 from .config import Config
 from .layer_files import (
     EXTENSIONS,
+    JOINED_DIR_NAME,
     JoinSkipped,
     component_files,
     list_layer_files,
@@ -23,7 +24,6 @@ log = logging.getLogger(__name__)
 
 # Increase when the join algorithm changes, so existing joined files are rebuilt.
 JOIN_VERSION = 1
-JOINED_DIR_NAME = 'joined'
 STATE_FILE_NAME = '.join_state.json'
 TMP_PREFIX = '.tmp_'
 
