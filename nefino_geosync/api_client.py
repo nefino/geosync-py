@@ -5,7 +5,7 @@ you can use this client to interact with the API directly.
 
 from .config import Config
 from .graphql_errors import check_errors
-from .schema import GeoAnalysisInput, PlaceTypeGeo, schema
+from .schema import GeoAnalysisInput, schema
 from sgqlc.endpoint.http import HTTPEndpoint
 from sgqlc.operation import Operation
 from typing import Any, Dict, List, Optional
@@ -74,7 +74,6 @@ def local_availability_operation(
             # you need to give each copy a unique alias
             __alias__=f'regionalLayers_{state}',
             place_id=state,
-            place_type=PlaceTypeGeo('FEDERAL_STATE_GEO'),
         )
         regional_layers.name()
         regional_layers.last_update()

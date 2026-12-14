@@ -7,9 +7,7 @@
           "args": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": "Included when true.",
-              "isDeprecated": false,
               "name": "if",
               "type": {
                 "kind": "NON_NULL",
@@ -37,9 +35,7 @@
           "args": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": "Skipped when true.",
-              "isDeprecated": false,
               "name": "if",
               "type": {
                 "kind": "NON_NULL",
@@ -67,9 +63,7 @@
           "args": [
             {
               "defaultValue": "\"No longer supported\"",
-              "deprecationReason": null,
               "description": "Explains why this element was deprecated, usually also including a suggestion for how to access supported similar data. Formatted using the Markdown syntax, as specified by [CommonMark](https://commonmark.org/).",
-              "isDeprecated": false,
               "name": "reason",
               "type": {
                 "kind": "SCALAR",
@@ -95,9 +89,7 @@
           "args": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": "The URL that specifies the behavior of this scalar.",
-              "isDeprecated": false,
               "name": "url",
               "type": {
                 "kind": "NON_NULL",
@@ -248,9 +240,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "lon",
               "type": {
                 "kind": "NON_NULL",
@@ -264,9 +254,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "lat",
               "type": {
                 "kind": "NON_NULL",
@@ -479,9 +467,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "formula",
               "type": {
                 "kind": "NON_NULL",
@@ -508,9 +494,7 @@
           "inputFields": [
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "name",
               "type": {
                 "kind": "SCALAR",
@@ -520,9 +504,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": "General specs",
-              "isDeprecated": false,
               "name": "specs",
               "type": {
                 "kind": "NON_NULL",
@@ -715,9 +697,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "attribute",
               "type": {
                 "kind": "NON_NULL",
@@ -731,9 +711,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "operator",
               "type": {
                 "kind": "NON_NULL",
@@ -747,9 +725,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "value",
               "type": {
                 "kind": "NON_NULL",
@@ -776,9 +752,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "layerName",
               "type": {
                 "kind": "NON_NULL",
@@ -792,9 +766,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": "Buffers of the layer. Give either this or bufferM.",
-              "isDeprecated": false,
               "name": "buffers",
               "type": {
                 "kind": "LIST",
@@ -812,9 +784,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "filterKey",
               "type": {
                 "kind": "SCALAR",
@@ -824,9 +794,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "filters",
               "type": {
                 "kind": "LIST",
@@ -844,9 +812,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": "Deprecated, use buffers: buffers in whole meters, e.g. [0, 300]. Give either this or buffers.",
-              "isDeprecated": false,
               "name": "bufferM",
               "type": {
                 "kind": "LIST",
@@ -889,9 +855,7 @@
           "inputFields": [
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "coordinate",
               "type": {
                 "kind": "INPUT_OBJECT",
@@ -901,9 +865,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "scope",
               "type": {
                 "kind": "NON_NULL",
@@ -917,9 +879,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": "Which clusters and layers to include in the query.",
-              "isDeprecated": false,
               "name": "requests",
               "type": {
                 "kind": "NON_NULL",
@@ -941,9 +901,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "operations",
               "type": {
                 "kind": "NON_NULL",
@@ -965,9 +923,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "output",
               "type": {
                 "kind": "NON_NULL",
@@ -981,9 +937,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "variables",
               "type": {
                 "kind": "LIST",
@@ -1001,9 +955,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "variants",
               "type": {
                 "kind": "LIST",
@@ -1021,9 +973,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "sources",
               "type": {
                 "kind": "LIST",
@@ -1041,9 +991,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "legalBasisDate",
               "type": {
                 "kind": "SCALAR",
@@ -1053,9 +1001,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "templateId",
               "type": {
                 "kind": "SCALAR",
@@ -1203,9 +1149,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "clusterName",
               "type": {
                 "kind": "NON_NULL",
@@ -1219,9 +1163,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "layerName",
               "type": {
                 "kind": "NON_NULL",
@@ -1235,9 +1177,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "filterKey",
               "type": {
                 "kind": "SCALAR",
@@ -1247,9 +1187,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "formula",
               "type": {
                 "kind": "NON_NULL",
@@ -1263,9 +1201,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "sourceRefs",
               "type": {
                 "kind": "LIST",
@@ -1283,9 +1219,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "justification",
               "type": {
                 "kind": "SCALAR",
@@ -1449,9 +1383,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "operationName",
               "type": {
                 "kind": "NON_NULL",
@@ -1465,9 +1397,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "operands",
               "type": {
                 "kind": "LIST",
@@ -1485,9 +1415,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "scenarioInputs",
               "type": {
                 "kind": "LIST",
@@ -1505,9 +1433,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "operationType",
               "type": {
                 "kind": "ENUM",
@@ -1628,9 +1554,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "templateName",
               "type": {
                 "kind": "NON_NULL",
@@ -1644,9 +1568,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "type",
               "type": {
                 "kind": "NON_NULL",
@@ -1660,9 +1582,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "crs",
               "type": {
                 "kind": "NON_NULL",
@@ -1742,9 +1662,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "clusterName",
               "type": {
                 "kind": "NON_NULL",
@@ -1758,9 +1676,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": "List of layers to be analysed.",
-              "isDeprecated": false,
               "name": "layers",
               "type": {
                 "kind": "NON_NULL",
@@ -1872,9 +1788,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "type",
               "type": {
                 "kind": "NON_NULL",
@@ -1888,9 +1802,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "radius",
               "type": {
                 "kind": "SCALAR",
@@ -1900,9 +1812,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "sides",
               "type": {
                 "kind": "SCALAR",
@@ -1912,9 +1822,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "polygon",
               "type": {
                 "kind": "SCALAR",
@@ -1924,9 +1832,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "place",
               "type": {
                 "kind": "SCALAR",
@@ -2231,9 +2137,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "name",
               "type": {
                 "kind": "NON_NULL",
@@ -2247,9 +2151,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "label",
               "type": {
                 "kind": "SCALAR",
@@ -2259,9 +2161,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "expression",
               "type": {
                 "kind": "SCALAR",
@@ -2337,9 +2237,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "name",
               "type": {
                 "kind": "NON_NULL",
@@ -2353,9 +2251,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "values",
               "type": {
                 "kind": "NON_NULL",
@@ -2435,9 +2331,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "name",
               "type": {
                 "kind": "NON_NULL",
@@ -2451,9 +2345,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "value",
               "type": {
                 "kind": "NON_NULL",
@@ -2770,9 +2662,7 @@
           "inputFields": [
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "layerId",
               "type": {
                 "kind": "SCALAR",
@@ -2782,9 +2672,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "clusterId",
               "type": {
                 "kind": "SCALAR",
@@ -2794,9 +2682,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "layerName",
               "type": {
                 "kind": "SCALAR",
@@ -2806,9 +2692,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "clusterName",
               "type": {
                 "kind": "SCALAR",
@@ -2818,9 +2702,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "timestampStart",
               "type": {
                 "kind": "SCALAR",
@@ -2830,9 +2712,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "timestampEnd",
               "type": {
                 "kind": "SCALAR",
@@ -2842,9 +2722,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "changedField",
               "type": {
                 "kind": "SCALAR",
@@ -2854,9 +2732,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "action",
               "type": {
                 "kind": "ENUM",
@@ -2866,9 +2742,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": "Only entries of these layers.",
-              "isDeprecated": false,
               "name": "layerIds",
               "type": {
                 "kind": "LIST",
@@ -2886,9 +2760,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": "Only entries with at least one change that can break an import.",
-              "isDeprecated": false,
               "name": "breakingOnly",
               "type": {
                 "kind": "SCALAR",
@@ -2898,9 +2770,7 @@
             },
             {
               "defaultValue": "null",
-              "deprecationReason": null,
               "description": "Only entries with a change of these kinds; with breakingOnly, one change must match both.",
-              "isDeprecated": false,
               "name": "kinds",
               "type": {
                 "kind": "LIST",
@@ -3807,9 +3677,7 @@
               "args": [
                 {
                   "defaultValue": null,
-                  "deprecationReason": null,
                   "description": "Geo analysis start inputs.",
-                  "isDeprecated": false,
                   "name": "inputs",
                   "type": {
                     "kind": "NON_NULL",
@@ -4120,9 +3988,7 @@
               "args": [
                 {
                   "defaultValue": "null",
-                  "deprecationReason": null,
                   "description": "The ID of the analysis to query.",
-                  "isDeprecated": false,
                   "name": "analysisId",
                   "type": {
                     "kind": "SCALAR",
@@ -4177,9 +4043,7 @@
               "args": [
                 {
                   "defaultValue": null,
-                  "deprecationReason": null,
                   "description": "ID of the place to search for regional layers.",
-                  "isDeprecated": false,
                   "name": "placeId",
                   "type": {
                     "kind": "NON_NULL",
@@ -4189,18 +4053,6 @@
                       "name": "String",
                       "ofType": null
                     }
-                  }
-                },
-                {
-                  "defaultValue": "null",
-                  "deprecationReason": "Ignored; the place id is sufficient.",
-                  "description": "Type of the place input.",
-                  "isDeprecated": true,
-                  "name": "placeType",
-                  "type": {
-                    "kind": "ENUM",
-                    "name": "PlaceTypeGeo",
-                    "ofType": null
                   }
                 }
               ],
@@ -4258,9 +4110,7 @@
               "args": [
                 {
                   "defaultValue": "null",
-                  "deprecationReason": null,
                   "description": "Filter options for layer changelog",
-                  "isDeprecated": false,
                   "name": "inputs",
                   "type": {
                     "kind": "INPUT_OBJECT",
@@ -4364,9 +4214,7 @@
           "inputFields": [
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "url",
               "type": {
                 "kind": "NON_NULL",
@@ -4380,9 +4228,7 @@
             },
             {
               "defaultValue": null,
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "name",
               "type": {
                 "kind": "NON_NULL",
@@ -4396,9 +4242,7 @@
             },
             {
               "defaultValue": "\"\"",
-              "deprecationReason": null,
               "description": null,
-              "isDeprecated": false,
               "name": "missingCriteria",
               "type": {
                 "kind": "SCALAR",
@@ -4688,9 +4532,7 @@
               "args": [
                 {
                   "defaultValue": "false",
-                  "deprecationReason": null,
                   "description": null,
-                  "isDeprecated": false,
                   "name": "includeDeprecated",
                   "type": {
                     "kind": "NON_NULL",
@@ -4794,9 +4636,7 @@
               "args": [
                 {
                   "defaultValue": "false",
-                  "deprecationReason": null,
                   "description": null,
-                  "isDeprecated": false,
                   "name": "includeDeprecated",
                   "type": {
                     "kind": "SCALAR",
@@ -4867,9 +4707,7 @@
               "args": [
                 {
                   "defaultValue": "false",
-                  "deprecationReason": null,
                   "description": null,
-                  "isDeprecated": false,
                   "name": "includeDeprecated",
                   "type": {
                     "kind": "SCALAR",
@@ -4900,9 +4738,7 @@
               "args": [
                 {
                   "defaultValue": "false",
-                  "deprecationReason": null,
                   "description": null,
-                  "isDeprecated": false,
                   "name": "includeDeprecated",
                   "type": {
                     "kind": "SCALAR",
@@ -5059,9 +4895,7 @@
               "args": [
                 {
                   "defaultValue": "false",
-                  "deprecationReason": null,
                   "description": null,
-                  "isDeprecated": false,
                   "name": "includeDeprecated",
                   "type": {
                     "kind": "SCALAR",
@@ -5387,9 +5221,7 @@
               "args": [
                 {
                   "defaultValue": "false",
-                  "deprecationReason": null,
                   "description": null,
-                  "isDeprecated": false,
                   "name": "includeDeprecated",
                   "type": {
                     "kind": "SCALAR",
