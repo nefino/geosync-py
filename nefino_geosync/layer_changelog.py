@@ -7,7 +7,7 @@ from .api_client import GeneralAvailabilityResult, layer_changelog_operation
 from .config import Config
 from .graphql_errors import check_errors
 from .journal import Journal
-from .schema import LayerChangelogEntry
+from .schema import MinimalLayerChangelog
 from datetime import datetime, timezone
 from .access_rule_filter import accessible_clusters
 from sgqlc.endpoint.http import HTTPEndpoint
@@ -127,7 +127,7 @@ def log_changelog_entries(changelog_result: LayerChangelogResult, accessible_clu
     save_changelog_to_csv(filtered_entries)
 
 
-def _get_relevant_changes(entry: LayerChangelogEntry) -> list:
+def _get_relevant_changes(entry: MinimalLayerChangelog) -> list:
     """Extract relevant changes from a changelog entry."""
     relevant_changes = []
     if hasattr(entry, 'changed_fields') and entry.changed_fields:
@@ -137,7 +137,7 @@ def _get_relevant_changes(entry: LayerChangelogEntry) -> list:
     return relevant_changes
 
 
-def _log_entry_details(entry: LayerChangelogEntry, relevant_changes: list) -> None:
+def _log_entry_details(entry: MinimalLayerChangelog, relevant_changes: list) -> None:
     """Log details for a single changelog entry."""
     layer_name = getattr(entry, 'layer_name', 'Unknown')
     cluster_name = getattr(entry, 'cluster_name', 'Unknown')

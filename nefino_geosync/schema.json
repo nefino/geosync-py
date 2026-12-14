@@ -1,12 +1,15 @@
 {
   "data": {
     "__schema": {
+      "description": null,
       "directives": [
         {
           "args": [
             {
               "defaultValue": null,
+              "deprecationReason": null,
               "description": "Included when true.",
+              "isDeprecated": false,
               "name": "if",
               "type": {
                 "kind": "NON_NULL",
@@ -19,7 +22,10 @@
               }
             }
           ],
+          "deprecationReason": null,
           "description": "Directs the executor to include this field or fragment only when the `if` argument is true.",
+          "isDeprecated": false,
+          "isRepeatable": false,
           "locations": [
             "FIELD",
             "FRAGMENT_SPREAD",
@@ -31,7 +37,9 @@
           "args": [
             {
               "defaultValue": null,
+              "deprecationReason": null,
               "description": "Skipped when true.",
+              "isDeprecated": false,
               "name": "if",
               "type": {
                 "kind": "NON_NULL",
@@ -44,7 +52,10 @@
               }
             }
           ],
+          "deprecationReason": null,
           "description": "Directs the executor to skip this field or fragment when the `if` argument is true.",
+          "isDeprecated": false,
+          "isRepeatable": false,
           "locations": [
             "FIELD",
             "FRAGMENT_SPREAD",
@@ -56,7 +67,9 @@
           "args": [
             {
               "defaultValue": "\"No longer supported\"",
+              "deprecationReason": null,
               "description": "Explains why this element was deprecated, usually also including a suggestion for how to access supported similar data. Formatted using the Markdown syntax, as specified by [CommonMark](https://commonmark.org/).",
+              "isDeprecated": false,
               "name": "reason",
               "type": {
                 "kind": "SCALAR",
@@ -65,12 +78,16 @@
               }
             }
           ],
+          "deprecationReason": null,
           "description": "Marks an element of a GraphQL schema as no longer supported.",
+          "isDeprecated": false,
+          "isRepeatable": false,
           "locations": [
             "FIELD_DEFINITION",
             "ARGUMENT_DEFINITION",
             "INPUT_FIELD_DEFINITION",
-            "ENUM_VALUE"
+            "ENUM_VALUE",
+            "DIRECTIVE_DEFINITION"
           ],
           "name": "deprecated"
         },
@@ -78,7 +95,9 @@
           "args": [
             {
               "defaultValue": null,
-              "description": "The URL that specifies the behaviour of this scalar.",
+              "deprecationReason": null,
+              "description": "The URL that specifies the behavior of this scalar.",
+              "isDeprecated": false,
               "name": "url",
               "type": {
                 "kind": "NON_NULL",
@@ -91,48 +110,96 @@
               }
             }
           ],
-          "description": "Exposes a URL that specifies the behaviour of this scalar.",
+          "deprecationReason": null,
+          "description": "Exposes a URL that specifies the behavior of this scalar.",
+          "isDeprecated": false,
+          "isRepeatable": false,
           "locations": [
             "SCALAR"
           ],
           "name": "specifiedBy"
+        },
+        {
+          "args": [],
+          "deprecationReason": null,
+          "description": "Indicates an Input Object is a OneOf Input Object.",
+          "isDeprecated": false,
+          "isRepeatable": false,
+          "locations": [
+            "INPUT_OBJECT"
+          ],
+          "name": "oneOf"
         }
       ],
       "mutationType": {
+        "kind": "OBJECT",
         "name": "Mutation"
       },
       "queryType": {
+        "kind": "OBJECT",
         "name": "Query"
       },
       "subscriptionType": null,
       "types": [
         {
-          "description": "Top-level graphql query for the external API.",
+          "description": null,
+          "enumValues": [
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "EPSG_4326"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "EPSG_25832"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "EPSG_25833"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "EPSG_3035"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "EPSG_5243"
+            }
+          ],
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "ENUM",
+          "name": "CRSType",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
           "enumValues": null,
           "fields": [
             {
-              "args": [
-                {
-                  "defaultValue": null,
-                  "description": "The ID of the analysis to query.",
-                  "name": "analysisId",
-                  "type": {
-                    "kind": "SCALAR",
-                    "name": "UUID",
-                    "ofType": null
-                  }
-                }
-              ],
+              "args": [],
               "deprecationReason": null,
-              "description": "Status, urls, etc. of a specific geo analysis, or all analyses if no ID is provided.",
+              "description": null,
               "isDeprecated": false,
-              "name": "analysisMetadata",
+              "name": "lon",
               "type": {
-                "kind": "LIST",
+                "kind": "NON_NULL",
                 "name": null,
                 "ofType": {
-                  "kind": "OBJECT",
-                  "name": "MinimalAnalysis",
+                  "kind": "SCALAR",
+                  "name": "Float",
                   "ofType": null
                 }
               }
@@ -140,52 +207,239 @@
             {
               "args": [],
               "deprecationReason": null,
-              "description": "Information about where analyses are unlocked.",
+              "description": null,
               "isDeprecated": false,
-              "name": "allowedAnalysisAreas",
+              "name": "lat",
               "type": {
-                "kind": "OBJECT",
-                "name": "MinimalAreasEnabled",
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Float",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "Coordinate",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": "The `Float` scalar type represents signed double-precision fractional values as specified by [IEEE 754](https://en.wikipedia.org/wiki/IEEE_floating_point).",
+          "enumValues": null,
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "SCALAR",
+          "name": "Float",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "lon",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Float",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "lat",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Float",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "CoordinateInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": "Date (isoformat)",
+          "enumValues": null,
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "SCALAR",
+          "name": "Date",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": "Date with time (isoformat)",
+          "enumValues": null,
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "SCALAR",
+          "name": "DateTime",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": "Decimal (fixed-point)",
+          "enumValues": null,
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "SCALAR",
+          "name": "Decimal",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "operations",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "GeoAnalysisOperation",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "requests",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "GeoAnalysisRequest",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "FormValues",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "SCALAR",
+          "name": "Formula",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "formula",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Formula",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "bufferM",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Decimal",
                 "ofType": null
               }
             },
             {
               "args": [],
               "deprecationReason": null,
-              "description": "List of available clusters.",
+              "description": null,
               "isDeprecated": false,
-              "name": "clusters",
+              "name": "variants",
               "type": {
-                "kind": "LIST",
+                "kind": "NON_NULL",
                 "name": null,
                 "ofType": {
-                  "kind": "OBJECT",
-                  "name": "MinimalCluster",
-                  "ofType": null
-                }
-              }
-            },
-            {
-              "args": [
-                {
-                  "defaultValue": null,
-                  "description": "Type of the place input.",
-                  "name": "placeType",
-                  "type": {
-                    "kind": "NON_NULL",
-                    "name": null,
-                    "ofType": {
-                      "kind": "ENUM",
-                      "name": "PlaceTypeGeo",
-                      "ofType": null
-                    }
-                  }
-                },
-                {
-                  "defaultValue": null,
-                  "description": "ID of the place to search for regional layers.",
-                  "name": "placeId",
-                  "type": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
                     "kind": "NON_NULL",
                     "name": null,
                     "ofType": {
@@ -195,46 +449,101 @@
                     }
                   }
                 }
-              ],
-              "deprecationReason": null,
-              "description": "List of regional layers available for a specific location.",
-              "isDeprecated": false,
-              "name": "regionalLayers",
-              "type": {
-                "kind": "LIST",
-                "name": null,
-                "ofType": {
-                  "kind": "OBJECT",
-                  "name": "MinimalLayer",
-                  "ofType": null
-                }
-              }
-            },
-            {
-              "args": [],
-              "deprecationReason": null,
-              "description": "List of areas with clusters you can request there via the API.",
-              "isDeprecated": false,
-              "name": "accessRules",
-              "type": {
-                "kind": "LIST",
-                "name": null,
-                "ofType": {
-                  "kind": "OBJECT",
-                  "name": "MinimalGeoAccessRule",
-                  "ofType": null
-                }
               }
             }
           ],
           "inputFields": null,
           "interfaces": [],
+          "isOneOf": null,
           "kind": "OBJECT",
-          "name": "Query",
-          "possibleTypes": null
+          "name": "GeoAnalysisBuffer",
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
-          "description": "External API representation of an analysis.",
+          "description": "The `String` scalar type represents textual data, represented as UTF-8 character sequences. The String type is most often used by GraphQL to represent free-form human-readable text.",
+          "enumValues": null,
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "SCALAR",
+          "name": "String",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "formula",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Formula",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisBufferInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": "Input for a geo analysis in a specific radius around a coordinate or just at the coordinate.",
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "name",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": "General specs",
+              "isDeprecated": false,
+              "name": "specs",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "GeoAnalysisObjectInput",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
           "enumValues": null,
           "fields": [
             {
@@ -242,13 +551,2383 @@
               "deprecationReason": null,
               "description": null,
               "isDeprecated": false,
-              "name": "startedAt",
+              "name": "layerName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "buffers",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "GeoAnalysisBuffer",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "filterKey",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "filters",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "GeoAnalysisLayerFilter",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "displayName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "GeoAnalysisLayer",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "attribute",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "operator",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "GeoLayerFilterOperator",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "value",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "GeoAnalysisLayerFilter",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "attribute",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "operator",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "GeoLayerFilterOperator",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "value",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisLayerFilterInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "layerName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": "Buffers of the layer. Give either this or bufferM.",
+              "isDeprecated": false,
+              "name": "buffers",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "GeoAnalysisBufferInput",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "filterKey",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "filters",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "GeoAnalysisLayerFilterInput",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": "Deprecated, use buffers: buffers in whole meters, e.g. [0, 300]. Give either this or buffers.",
+              "isDeprecated": false,
+              "name": "bufferM",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "Int",
+                    "ofType": null
+                  }
+                }
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisLayerInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": "The `Int` scalar type represents non-fractional signed whole numeric values. Int can represent values between -(2^31) and 2^31 - 1.",
+          "enumValues": null,
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "SCALAR",
+          "name": "Int",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "coordinate",
+              "type": {
+                "kind": "INPUT_OBJECT",
+                "name": "CoordinateInput",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "scope",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "GeoAnalysisScopeInput",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": "Which clusters and layers to include in the query.",
+              "isDeprecated": false,
+              "name": "requests",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "INPUT_OBJECT",
+                      "name": "GeoAnalysisRequestInput",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "operations",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "INPUT_OBJECT",
+                      "name": "GeoAnalysisOperationInput",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "output",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "GeoAnalysisOutputFormatInput",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "variables",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "GeoAnalysisVariableInput",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "variants",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "GeoAnalysisVariantInput",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "sources",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "SourceInput",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "legalBasisDate",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Date",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "templateId",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisObjectInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "clusterName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "layerName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "filterKey",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "formula",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Formula",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "sourceRefs",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "Int",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "justification",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "bufferM",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Decimal",
+                "ofType": null
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "GeoAnalysisOperand",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "clusterName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "layerName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "filterKey",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "formula",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Formula",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "sourceRefs",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "Int",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "justification",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisOperandInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "operationName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "variant",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "operands",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "GeoAnalysisOperand",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "scenarioInputs",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "String",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "expression",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "operationType",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "GeoAnalysisOperationType",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "operationLayers",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "OperationLayerResultType",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "GeoAnalysisOperation",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "operationName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "operands",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "GeoAnalysisOperandInput",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "scenarioInputs",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "operationType",
+              "type": {
+                "kind": "ENUM",
+                "name": "GeoAnalysisOperationType",
+                "ofType": null
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisOperationInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": [
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "EXCLUSION_CRITERIA"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "RESTRICTION_CRITERIA"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "POSITIVE_CRITERIA"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "SCENARIO_UNION"
+            }
+          ],
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "ENUM",
+          "name": "GeoAnalysisOperationType",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "templateName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "type",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "OutputObjectType",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "crs",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "CRSType",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "GeoAnalysisOutputFormat",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "templateName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "type",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "OutputObjectType",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "crs",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "CRSType",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisOutputFormatInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "clusterName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "layers",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "GeoAnalysisLayer",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "GeoAnalysisRequest",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "clusterName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": "List of layers to be analysed.",
+              "isDeprecated": false,
+              "name": "layers",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "INPUT_OBJECT",
+                      "name": "GeoAnalysisLayerInput",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisRequestInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "type",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "ScopeType",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "radius",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Float",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "sides",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Float",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "polygon",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "place",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "GeoAnalysisScope",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "type",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "ScopeType",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "radius",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Float",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "sides",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Float",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "polygon",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "place",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisScopeInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "coordinate",
+              "type": {
+                "kind": "OBJECT",
+                "name": "Coordinate",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "scope",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "GeoAnalysisScope",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "operations",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "GeoAnalysisOperation",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "output",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "GeoAnalysisOutputFormat",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "variables",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "GeoAnalysisVariable",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "variants",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "GeoAnalysisVariant",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "sources",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "SourceType",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "templateId",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "templateTitle",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "requests",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "GeoAnalysisRequest",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "legalBasisDate",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Date",
+                "ofType": null
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "GeoAnalysisSpecs",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "name",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "expression",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Formula",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "label",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "value",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Decimal",
+                "ofType": null
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "GeoAnalysisVariable",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "name",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "label",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "expression",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Formula",
+                "ofType": null
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisVariableInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "name",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "values",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "GeoAnalysisVariantValue",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "GeoAnalysisVariant",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "name",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "values",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "INPUT_OBJECT",
+                      "name": "GeoAnalysisVariantValueInput",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisVariantInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "name",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "value",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Decimal",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "GeoAnalysisVariantValue",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "name",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "defaultValue": null,
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "value",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Float",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "GeoAnalysisVariantValueInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": [
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "EQ"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "NEQ"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "LT"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "LTE"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "GT"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "GTE"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "CONTAINS"
+            }
+          ],
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "ENUM",
+          "name": "GeoLayerFilterOperator",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": "One typed change of a layer changelog entry.\n\nKinds (breaking ones marked with *):\n- LAYER_ADDED: the layer was created or became available to the customer.\n- LAYER_REMOVED*: the layer was deleted or is no longer available to the customer.\n- LAYER_RENAMED*: the layer name changed (before/after = names). Breaking because GeoSync names its output files by the layer name.\n- CLUSTER_CHANGED: the layer moved to another cluster (before/after = cluster).\n- ATTRIBUTE_ADDED: a new attribute (after = data type).\n- ATTRIBUTE_REMOVED*: an attribute was removed (before = data type). replacedBy names the attributes that replace it in a split or merge.\n- ATTRIBUTE_RENAMED*: an attribute was renamed (before/after = names).\n- ATTRIBUTE_TYPE_CHANGED*: the data type of an attribute changed (before/after = data types). A change between text and string is not breaking.\n- GEOMETRY_TYPE_CHANGED*: the geometry type of the layer changed (before/after = geometry types).\n- DATA_UPDATED: new geometries were imported.\n- REGIONS_ADDED: regions were added (after = places).\n- REGIONS_REMOVED*: regions were removed (before = places).\n\nA change is breaking when it can break an import of the layer data.",
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "The kind of the change.",
+              "isDeprecated": false,
+              "name": "kind",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "LayerChangeKind",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Whether the change can break an import of the layer data.",
+              "isDeprecated": false,
+              "name": "breaking",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Boolean",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Current name of the attribute; only for the ATTRIBUTE_* kinds.",
+              "isDeprecated": false,
+              "name": "attribute",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "The value before the change, if the kind has one.",
+              "isDeprecated": false,
+              "name": "before",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "The value after the change, if the kind has one.",
+              "isDeprecated": false,
+              "name": "after",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Names of the attributes that replace the removed attribute (a split or a merge); only for ATTRIBUTE_REMOVED. null = no link.",
+              "isDeprecated": false,
+              "name": "replacedBy",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String",
+                    "ofType": null
+                  }
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "LayerChange",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": "The `Boolean` scalar type represents `true` or `false`.",
+          "enumValues": null,
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "SCALAR",
+          "name": "Boolean",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": [
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "CREATED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "UPDATED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "DELETED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "REGIONS_CHANGED"
+            }
+          ],
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "ENUM",
+          "name": "LayerChangeAction",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": [
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "LAYER_ADDED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "LAYER_REMOVED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "LAYER_RENAMED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "CLUSTER_CHANGED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "ATTRIBUTE_ADDED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "ATTRIBUTE_REMOVED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "ATTRIBUTE_RENAMED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "ATTRIBUTE_TYPE_CHANGED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "GEOMETRY_TYPE_CHANGED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "DATA_UPDATED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "REGIONS_ADDED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "REGIONS_REMOVED"
+            }
+          ],
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "ENUM",
+          "name": "LayerChangeKind",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "layerId",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "clusterId",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "layerName",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "clusterName",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "timestampStart",
               "type": {
                 "kind": "SCALAR",
                 "name": "DateTime",
                 "ofType": null
               }
             },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "timestampEnd",
+              "type": {
+                "kind": "SCALAR",
+                "name": "DateTime",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "changedField",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "action",
+              "type": {
+                "kind": "ENUM",
+                "name": "LayerChangeAction",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": "Only entries of these layers.",
+              "isDeprecated": false,
+              "name": "layerIds",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "Int",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": "Only entries with at least one change that can break an import.",
+              "isDeprecated": false,
+              "name": "breakingOnly",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Boolean",
+                "ofType": null
+              }
+            },
+            {
+              "defaultValue": "null",
+              "deprecationReason": null,
+              "description": "Only entries with a change of these kinds; with breakingOnly, one change must match both.",
+              "isDeprecated": false,
+              "name": "kinds",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "ENUM",
+                    "name": "LayerChangeKind",
+                    "ofType": null
+                  }
+                }
+              }
+            }
+          ],
+          "interfaces": null,
+          "isOneOf": false,
+          "kind": "INPUT_OBJECT",
+          "name": "LayerChangelogInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": "External API representation of an analysis.",
+          "enumValues": null,
+          "fields": [
             {
               "args": [],
               "deprecationReason": null,
@@ -263,6 +2942,18 @@
                   "name": "ID",
                   "ofType": null
                 }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "startedAt",
+              "type": {
+                "kind": "SCALAR",
+                "name": "DateTime",
+                "ofType": null
               }
             },
             {
@@ -292,23 +2983,27 @@
                 "name": "String",
                 "ofType": null
               }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Specs the analysis was started with.",
+              "isDeprecated": false,
+              "name": "specs",
+              "type": {
+                "kind": "OBJECT",
+                "name": "GeoAnalysisSpecs",
+                "ofType": null
+              }
             }
           ],
           "inputFields": null,
           "interfaces": [],
+          "isOneOf": null,
           "kind": "OBJECT",
           "name": "MinimalAnalysis",
-          "possibleTypes": null
-        },
-        {
-          "description": "The `DateTime` scalar type represents a DateTime\nvalue as specified by\n[iso8601](https://en.wikipedia.org/wiki/ISO_8601).",
-          "enumValues": null,
-          "fields": null,
-          "inputFields": null,
-          "interfaces": null,
-          "kind": "SCALAR",
-          "name": "DateTime",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
           "description": "The `ID` scalar type represents a unique identifier, often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `\"4\"`) or integer (such as `4`) input value will be accepted as an ID.",
@@ -316,64 +3011,11 @@
           "fields": null,
           "inputFields": null,
           "interfaces": null,
+          "isOneOf": null,
           "kind": "SCALAR",
           "name": "ID",
-          "possibleTypes": null
-        },
-        {
-          "description": "\n    Status of geo request.\n    ",
-          "enumValues": [
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "PENDING"
-            },
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "RUNNING"
-            },
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "SUCCESS"
-            },
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "ERROR"
-            }
-          ],
-          "fields": null,
-          "inputFields": null,
-          "interfaces": null,
-          "kind": "ENUM",
-          "name": "Status",
-          "possibleTypes": null
-        },
-        {
-          "description": "The `String` scalar type represents textual data, represented as UTF-8 character sequences. The String type is most often used by GraphQL to represent free-form human-readable text.",
-          "enumValues": null,
-          "fields": null,
-          "inputFields": null,
-          "interfaces": null,
-          "kind": "SCALAR",
-          "name": "String",
-          "possibleTypes": null
-        },
-        {
-          "description": "Leverages the internal Python implementation of UUID (uuid.UUID) to provide native UUID objects\nin fields, resolvers and input.",
-          "enumValues": null,
-          "fields": null,
-          "inputFields": null,
-          "interfaces": null,
-          "kind": "SCALAR",
-          "name": "UUID",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
           "description": "Minimal info detailing the areas enabled for the external API",
@@ -414,114 +3056,32 @@
           ],
           "inputFields": null,
           "interfaces": [],
+          "isOneOf": null,
           "kind": "OBJECT",
           "name": "MinimalAreasEnabled",
-          "possibleTypes": null
-        },
-        {
-          "description": "The `Boolean` scalar type represents `true` or `false`.",
-          "enumValues": null,
-          "fields": null,
-          "inputFields": null,
-          "interfaces": null,
-          "kind": "SCALAR",
-          "name": "Boolean",
-          "possibleTypes": null
-        },
-        {
-          "description": null,
-          "enumValues": null,
-          "fields": [
-            {
-              "args": [],
-              "deprecationReason": null,
-              "description": "ID of the place object in its type table.",
-              "isDeprecated": false,
-              "name": "placeId",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "SCALAR",
-                  "name": "ID",
-                  "ofType": null
-                }
-              }
-            },
-            {
-              "args": [],
-              "deprecationReason": null,
-              "description": "Object type of the place.",
-              "isDeprecated": false,
-              "name": "placeType",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "ENUM",
-                  "name": "PlaceTypeNews",
-                  "ofType": null
-                }
-              }
-            }
-          ],
-          "inputFields": null,
-          "interfaces": [],
-          "kind": "OBJECT",
-          "name": "PlaceIdentifier",
-          "possibleTypes": null
-        },
-        {
-          "description": "\n    Type of a place.\n    ",
-          "enumValues": [
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "COUNTRY"
-            },
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "FEDERAL_STATE"
-            },
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "PLANNING_REGIONS"
-            },
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "COUNTY"
-            },
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "ADMINISTRATIVE_UNIT"
-            },
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "LOCAL_ADMINISTRATIVE_UNITS"
-            }
-          ],
-          "fields": null,
-          "inputFields": null,
-          "interfaces": null,
-          "kind": "ENUM",
-          "name": "PlaceTypeNews",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
           "description": "Minimal cluster object for the external API",
           "enumValues": null,
           "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "ID of the cluster.",
+              "isDeprecated": false,
+              "name": "id",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                }
+              }
+            },
             {
               "args": [],
               "deprecationReason": null,
@@ -565,32 +3125,9 @@
             {
               "args": [],
               "deprecationReason": null,
-              "description": "Whether the user has access to this cluster.",
+              "description": "Cluster name translated into given language.",
               "isDeprecated": false,
-              "name": "hasAccess",
-              "type": {
-                "kind": "SCALAR",
-                "name": "Boolean",
-                "ofType": null
-              }
-            }
-          ],
-          "inputFields": null,
-          "interfaces": [],
-          "kind": "OBJECT",
-          "name": "MinimalCluster",
-          "possibleTypes": null
-        },
-        {
-          "description": "Minimal layer object for the external API",
-          "enumValues": null,
-          "fields": [
-            {
-              "args": [],
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "name",
+              "name": "localizedTitle",
               "type": {
                 "kind": "NON_NULL",
                 "name": null,
@@ -604,104 +3141,23 @@
             {
               "args": [],
               "deprecationReason": null,
-              "description": null,
+              "description": "Whether the user has access to this cluster.",
               "isDeprecated": false,
-              "name": "preBuffer",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "SCALAR",
-                  "name": "Int",
-                  "ofType": null
-                }
-              }
-            },
-            {
-              "args": [],
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "lastUpdate",
+              "name": "hasAccess",
               "type": {
                 "kind": "SCALAR",
-                "name": "DateTime",
+                "name": "Boolean",
                 "ofType": null
-              }
-            },
-            {
-              "args": [],
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "isRegional",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "SCALAR",
-                  "name": "Boolean",
-                  "ofType": null
-                }
               }
             }
           ],
           "inputFields": null,
           "interfaces": [],
+          "isOneOf": null,
           "kind": "OBJECT",
-          "name": "MinimalLayer",
-          "possibleTypes": null
-        },
-        {
-          "description": "The `Int` scalar type represents non-fractional signed whole numeric values. Int can represent values between -(2^31) and 2^31 - 1.",
-          "enumValues": null,
-          "fields": null,
-          "inputFields": null,
-          "interfaces": null,
-          "kind": "SCALAR",
-          "name": "Int",
-          "possibleTypes": null
-        },
-        {
-          "description": "\n    Type of a place.\n    ",
-          "enumValues": [
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "COUNTRY"
-            },
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "FEDERAL_STATE_GEO"
-            },
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "PLANNING_REGIONS_GEO"
-            },
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "ADMINISTRATIVE_UNIT_GEO"
-            },
-            {
-              "deprecationReason": null,
-              "description": null,
-              "isDeprecated": false,
-              "name": "LOCAL_ADMINISTRATIVE_UNITS_GEO"
-            }
-          ],
-          "fields": null,
-          "inputFields": null,
-          "interfaces": null,
-          "kind": "ENUM",
-          "name": "PlaceTypeGeo",
-          "possibleTypes": null
+          "name": "MinimalCluster",
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
           "description": "A rule that describes the access to clusters for places.",
@@ -758,19 +3214,602 @@
           ],
           "inputFields": null,
           "interfaces": [],
+          "isOneOf": null,
           "kind": "OBJECT",
           "name": "MinimalGeoAccessRule",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
-          "description": "top-level graphql mutation for the external API.",
+          "description": "Minimal layer object for the external API",
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "ID of the layer.",
+              "isDeprecated": false,
+              "name": "id",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "name",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "lastUpdate",
+              "type": {
+                "kind": "SCALAR",
+                "name": "DateTime",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "isRegional",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Boolean",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Layer name translated into given language.",
+              "isDeprecated": false,
+              "name": "localizedTitle",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Deprecated; always 0.",
+              "isDeprecated": false,
+              "name": "preBuffer",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "MinimalLayer",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": "Minimal layer changelog object for the external API",
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "id",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "ID",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "ID of the layer (preserved even after deletion)",
+              "isDeprecated": false,
+              "name": "layerId",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "The action that was performed on the layer",
+              "isDeprecated": false,
+              "name": "action",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "When the change occurred",
+              "isDeprecated": false,
+              "name": "timestamp",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "DateTime",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Name of the layer at the time of change",
+              "isDeprecated": false,
+              "name": "layerName",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "ID of the cluster the layer belongs to",
+              "isDeprecated": false,
+              "name": "clusterId",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Name of the cluster at the time of change",
+              "isDeprecated": false,
+              "name": "clusterName",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Geometry type of the layer",
+              "isDeprecated": false,
+              "name": "geometryType",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Layer attributes at the time of change",
+              "isDeprecated": false,
+              "name": "attributes",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Last update timestamp of the layer data",
+              "isDeprecated": false,
+              "name": "lastUpdate",
+              "type": {
+                "kind": "SCALAR",
+                "name": "DateTime",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Whether the layer is regional",
+              "isDeprecated": false,
+              "name": "isRegional",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Boolean",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "List of all regions associated with this layer",
+              "isDeprecated": false,
+              "name": "regionalPlaces",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "List of field names that changed in this action",
+              "isDeprecated": false,
+              "name": "changedFields",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Kind of data that changed in an update: geometry, attribute_datatype or admin_metadata",
+              "isDeprecated": false,
+              "name": "updateType",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Action on the regions of a regions_changed entry: added, removed, remapped or repartitioned",
+              "isDeprecated": false,
+              "name": "regionAction",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Places of a region action, in \"Name (Prefix)\" format",
+              "isDeprecated": false,
+              "name": "affectedPlaces",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Typed changes of this entry. null = unknown (an old entry without details); [] = no change that is relevant for customers.",
+              "isDeprecated": false,
+              "name": "changes",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "LayerChange",
+                    "ofType": null
+                  }
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "MinimalLayerChangelog",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": "External API representation of a template.",
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "pk",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "ID",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "lastUpdate",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "DateTime",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "additionalInfo",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "title",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "legalBasisDate",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Date",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Energy type of the template.",
+              "isDeprecated": false,
+              "name": "energyType",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "TemplateEnergyType",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Plan status of the template.",
+              "isDeprecated": false,
+              "name": "planStatus",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "TemplatePlanStatus",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Sources of the template",
+              "isDeprecated": false,
+              "name": "sources",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "SourceType",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Formula variables.",
+              "isDeprecated": false,
+              "name": "variables",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "GeoAnalysisVariable",
+                      "ofType": null
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Place type of the template.",
+              "isDeprecated": false,
+              "name": "placeType",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "PlaceTypeGeo",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Name of the place.",
+              "isDeprecated": false,
+              "name": "placeName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Form values for the template.",
+              "isDeprecated": false,
+              "name": "formValues",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "FormValues",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "MinimalTemplate",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
           "enumValues": null,
           "fields": [
             {
               "args": [
                 {
                   "defaultValue": null,
+                  "deprecationReason": null,
                   "description": "Geo analysis start inputs.",
+                  "isDeprecated": false,
                   "name": "inputs",
                   "type": {
                     "kind": "NON_NULL",
@@ -796,19 +3835,54 @@
           ],
           "inputFields": null,
           "interfaces": [],
+          "isOneOf": null,
           "kind": "OBJECT",
           "name": "Mutation",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
-          "description": "Input for a geo analysis in a specific radius around a coordinate or just at the coordinate.",
+          "description": null,
           "enumValues": null,
-          "fields": null,
-          "inputFields": [
+          "fields": [
             {
-              "defaultValue": null,
+              "args": [],
+              "deprecationReason": null,
               "description": null,
-              "name": "name",
+              "isDeprecated": false,
+              "name": "clusterName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "layerName",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "filterKey",
               "type": {
                 "kind": "SCALAR",
                 "name": "String",
@@ -816,238 +3890,414 @@
               }
             },
             {
-              "defaultValue": null,
-              "description": "General specs",
-              "name": "specs",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "GeoAnalysisObjectInput",
-                  "ofType": null
-                }
-              }
-            }
-          ],
-          "interfaces": null,
-          "kind": "INPUT_OBJECT",
-          "name": "GeoAnalysisInput",
-          "possibleTypes": null
-        },
-        {
-          "description": "Input for analysis specs.",
-          "enumValues": null,
-          "fields": null,
-          "inputFields": [
-            {
-              "defaultValue": null,
-              "description": "Location of the query. Center of the circle or square if scope.type is \"radius\" or \"square\". Ignored for polygon query.",
-              "name": "coordinate",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "CoordinateInput",
-                  "ofType": null
-                }
-              }
-            },
-            {
-              "defaultValue": null,
-              "description": "Supply only for area queries.",
-              "name": "scope",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "GeoAnalysisScopeInput",
-                  "ofType": null
-                }
-              }
-            },
-            {
-              "defaultValue": null,
-              "description": "Which clusters and layers to include in the query.",
-              "name": "requests",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "LIST",
-                  "name": null,
-                  "ofType": {
-                    "kind": "NON_NULL",
-                    "name": null,
-                    "ofType": {
-                      "kind": "INPUT_OBJECT",
-                      "name": "GeoAnalysisRequestInput",
-                      "ofType": null
-                    }
-                  }
-                }
-              }
-            },
-            {
-              "defaultValue": null,
-              "description": "Supply which operations should be performed on the requested layers.",
-              "name": "operations",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "LIST",
-                  "name": null,
-                  "ofType": {
-                    "kind": "NON_NULL",
-                    "name": null,
-                    "ofType": {
-                      "kind": "INPUT_OBJECT",
-                      "name": "GeoAnalysisOperationInput",
-                      "ofType": null
-                    }
-                  }
-                }
-              }
-            },
-            {
-              "defaultValue": null,
-              "description": "Supply the output format of the analysis.",
-              "name": "output",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "GeoAnalysisOutputFormatInput",
-                  "ofType": null
-                }
-              }
-            }
-          ],
-          "interfaces": null,
-          "kind": "INPUT_OBJECT",
-          "name": "GeoAnalysisObjectInput",
-          "possibleTypes": null
-        },
-        {
-          "description": "InputObject for Coordinate.",
-          "enumValues": null,
-          "fields": null,
-          "inputFields": [
-            {
-              "defaultValue": null,
+              "args": [],
+              "deprecationReason": null,
               "description": null,
-              "name": "lon",
+              "isDeprecated": false,
+              "name": "formula",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Formula",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "buffer",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Decimal",
+                "ofType": null
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "tileSourceLayerId",
               "type": {
                 "kind": "NON_NULL",
                 "name": null,
                 "ofType": {
                   "kind": "SCALAR",
-                  "name": "Float",
-                  "ofType": null
-                }
-              }
-            },
-            {
-              "defaultValue": null,
-              "description": null,
-              "name": "lat",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "SCALAR",
-                  "name": "Float",
+                  "name": "String",
                   "ofType": null
                 }
               }
             }
           ],
-          "interfaces": null,
-          "kind": "INPUT_OBJECT",
-          "name": "CoordinateInput",
-          "possibleTypes": null
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "OperationLayerResultType",
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
-          "description": "The `Float` scalar type represents signed double-precision fractional values as specified by [IEEE 754](https://en.wikipedia.org/wiki/IEEE_floating_point).",
-          "enumValues": null,
+          "description": null,
+          "enumValues": [
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "SHP"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "QGIS_PRJ"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "GPKG"
+            }
+          ],
           "fields": null,
           "inputFields": null,
           "interfaces": null,
-          "kind": "SCALAR",
-          "name": "Float",
-          "possibleTypes": null
+          "isOneOf": null,
+          "kind": "ENUM",
+          "name": "OutputObjectType",
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
-          "description": "Input for scope specs.",
+          "description": null,
           "enumValues": null,
-          "fields": null,
-          "inputFields": [
+          "fields": [
             {
-              "defaultValue": null,
-              "description": "Provide shape of the analysis.",
-              "name": "type",
+              "args": [],
+              "deprecationReason": null,
+              "description": "ID of the place object in its type table.",
+              "isDeprecated": false,
+              "name": "placeId",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "ID",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "Object type of the place.",
+              "isDeprecated": false,
+              "name": "placeType",
               "type": {
                 "kind": "NON_NULL",
                 "name": null,
                 "ofType": {
                   "kind": "ENUM",
-                  "name": "ScopeType",
+                  "name": "PlaceTypeNews",
+                  "ofType": null
+                }
+              }
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "PlaceIdentifier",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": [
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "COUNTRY"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "FEDERAL_STATE_GEO"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "PLANNING_REGIONS_GEO"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "ADMINISTRATIVE_UNIT_GEO"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "LOCAL_ADMINISTRATIVE_UNITS_GEO"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "COUNTY_GEO"
+            }
+          ],
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "ENUM",
+          "name": "PlaceTypeGeo",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": "Type of a place.",
+          "enumValues": [
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "COUNTRY"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "FEDERAL_STATE"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "PLANNING_REGIONS"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "COUNTY"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "ADMINISTRATIVE_UNIT"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "LOCAL_ADMINISTRATIVE_UNITS"
+            }
+          ],
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "ENUM",
+          "name": "PlaceTypeNews",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": [
+            {
+              "args": [
+                {
+                  "defaultValue": "null",
+                  "deprecationReason": null,
+                  "description": "The ID of the analysis to query.",
+                  "isDeprecated": false,
+                  "name": "analysisId",
+                  "type": {
+                    "kind": "SCALAR",
+                    "name": "UUID",
+                    "ofType": null
+                  }
+                }
+              ],
+              "deprecationReason": null,
+              "description": "Status, urls, etc. of a specific geo analysis, or all analyses if no ID is provided.",
+              "isDeprecated": false,
+              "name": "analysisMetadata",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "MinimalAnalysis",
                   "ofType": null
                 }
               }
             },
             {
-              "defaultValue": null,
-              "description": "If \"type\" == \"radius\", fill this value.",
-              "name": "radius",
+              "args": [],
+              "deprecationReason": null,
+              "description": "Information about where analyses are unlocked.",
+              "isDeprecated": false,
+              "name": "allowedAnalysisAreas",
               "type": {
-                "kind": "SCALAR",
-                "name": "Float",
+                "kind": "OBJECT",
+                "name": "MinimalAreasEnabled",
                 "ofType": null
               }
             },
             {
-              "defaultValue": null,
-              "description": "If \"type\" == \"square\", fill this value.",
-              "name": "sides",
+              "args": [],
+              "deprecationReason": null,
+              "description": "List of available clusters.",
+              "isDeprecated": false,
+              "name": "clusters",
               "type": {
-                "kind": "SCALAR",
-                "name": "Float",
-                "ofType": null
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "MinimalCluster",
+                  "ofType": null
+                }
               }
             },
             {
-              "defaultValue": null,
-              "description": "If \"type\" == \"polygon\", fill this value with a geojson string.",
-              "name": "polygon",
+              "args": [
+                {
+                  "defaultValue": null,
+                  "deprecationReason": null,
+                  "description": "ID of the place to search for regional layers.",
+                  "isDeprecated": false,
+                  "name": "placeId",
+                  "type": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "String",
+                      "ofType": null
+                    }
+                  }
+                },
+                {
+                  "defaultValue": "null",
+                  "deprecationReason": "Ignored; the place id is sufficient.",
+                  "description": "Type of the place input.",
+                  "isDeprecated": true,
+                  "name": "placeType",
+                  "type": {
+                    "kind": "ENUM",
+                    "name": "PlaceTypeGeo",
+                    "ofType": null
+                  }
+                }
+              ],
+              "deprecationReason": null,
+              "description": "List of regional layers available for a specific location.",
+              "isDeprecated": false,
+              "name": "regionalLayers",
               "type": {
-                "kind": "SCALAR",
-                "name": "String",
-                "ofType": null
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "MinimalLayer",
+                  "ofType": null
+                }
               }
             },
             {
-              "defaultValue": null,
-              "description": "If \"type\" is a place, provide the place ID.",
-              "name": "place",
+              "args": [],
+              "deprecationReason": null,
+              "description": "List of areas with clusters you can request there via the API.",
+              "isDeprecated": false,
+              "name": "accessRules",
               "type": {
-                "kind": "SCALAR",
-                "name": "String",
-                "ofType": null
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "MinimalGeoAccessRule",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": "List of geo analysis templates available for the user.",
+              "isDeprecated": false,
+              "name": "analysisTemplates",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "MinimalTemplate",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            {
+              "args": [
+                {
+                  "defaultValue": "null",
+                  "deprecationReason": null,
+                  "description": "Filter options for layer changelog",
+                  "isDeprecated": false,
+                  "name": "inputs",
+                  "type": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "LayerChangelogInput",
+                    "ofType": null
+                  }
+                }
+              ],
+              "deprecationReason": null,
+              "description": "List of layer changelog entries with filtering options",
+              "isDeprecated": false,
+              "name": "layerChangelog",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "MinimalLayerChangelog",
+                    "ofType": null
+                  }
+                }
               }
             }
           ],
-          "interfaces": null,
-          "kind": "INPUT_OBJECT",
-          "name": "GeoAnalysisScopeInput",
-          "possibleTypes": null
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "Query",
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
-          "description": "An enumeration.",
+          "description": null,
           "enumValues": [
             {
               "deprecationReason": null,
@@ -1066,6 +4316,12 @@
               "description": null,
               "isDeprecated": false,
               "name": "POLYGON"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "COUNTY"
             },
             {
               "deprecationReason": null,
@@ -1095,19 +4351,23 @@
           "fields": null,
           "inputFields": null,
           "interfaces": null,
+          "isOneOf": null,
           "kind": "ENUM",
           "name": "ScopeType",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
-          "description": "Input for specs: Cluster + Layers.",
+          "description": null,
           "enumValues": null,
           "fields": null,
           "inputFields": [
             {
               "defaultValue": null,
-              "description": "Name of the cluster.",
-              "name": "clusterName",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "url",
               "type": {
                 "kind": "NON_NULL",
                 "name": null,
@@ -1120,41 +4380,10 @@
             },
             {
               "defaultValue": null,
-              "description": "List of layers to be analysed.",
-              "name": "layers",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "LIST",
-                  "name": null,
-                  "ofType": {
-                    "kind": "NON_NULL",
-                    "name": null,
-                    "ofType": {
-                      "kind": "INPUT_OBJECT",
-                      "name": "GeoAnalysisLayerInput",
-                      "ofType": null
-                    }
-                  }
-                }
-              }
-            }
-          ],
-          "interfaces": null,
-          "kind": "INPUT_OBJECT",
-          "name": "GeoAnalysisRequestInput",
-          "possibleTypes": null
-        },
-        {
-          "description": "Input for specs: Layer + requested buffers (per cluster).",
-          "enumValues": null,
-          "fields": null,
-          "inputFields": [
-            {
-              "defaultValue": null,
-              "description": "Name of the layer to analyze.",
-              "name": "layerName",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "name",
               "type": {
                 "kind": "NON_NULL",
                 "name": null,
@@ -1166,42 +4395,35 @@
               }
             },
             {
-              "defaultValue": null,
-              "description": "List of integers of buffers in meters.",
-              "name": "bufferM",
+              "defaultValue": "\"\"",
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "missingCriteria",
               "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "LIST",
-                  "name": null,
-                  "ofType": {
-                    "kind": "NON_NULL",
-                    "name": null,
-                    "ofType": {
-                      "kind": "SCALAR",
-                      "name": "Int",
-                      "ofType": null
-                    }
-                  }
-                }
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
               }
             }
           ],
           "interfaces": null,
+          "isOneOf": false,
           "kind": "INPUT_OBJECT",
-          "name": "GeoAnalysisLayerInput",
-          "possibleTypes": null
+          "name": "SourceInput",
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
-          "description": "Input for specs: Requested operations.",
+          "description": null,
           "enumValues": null,
-          "fields": null,
-          "inputFields": [
+          "fields": [
             {
-              "defaultValue": null,
-              "description": "Name of the requested operation",
-              "name": "operationName",
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "url",
               "type": {
                 "kind": "NON_NULL",
                 "name": null,
@@ -1213,38 +4435,11 @@
               }
             },
             {
-              "defaultValue": null,
-              "description": "List of Cluster-layer-buffer combinations in shape of <cluster>.<layer>.<buffer> e.g. \"cluster1.layer2.200\".",
-              "name": "input",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "LIST",
-                  "name": null,
-                  "ofType": {
-                    "kind": "SCALAR",
-                    "name": "String",
-                    "ofType": null
-                  }
-                }
-              }
-            }
-          ],
-          "interfaces": null,
-          "kind": "INPUT_OBJECT",
-          "name": "GeoAnalysisOperationInput",
-          "possibleTypes": null
-        },
-        {
-          "description": "Input for specs: Output format.",
-          "enumValues": null,
-          "fields": null,
-          "inputFields": [
-            {
-              "defaultValue": null,
-              "description": "Specify the output template name.",
-              "name": "templateName",
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "name",
               "type": {
                 "kind": "NON_NULL",
                 "name": null,
@@ -1256,114 +4451,158 @@
               }
             },
             {
-              "defaultValue": null,
-              "description": "Specify output format type.",
-              "name": "type",
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "missingCriteria",
               "type": {
                 "kind": "NON_NULL",
                 "name": null,
                 "ofType": {
-                  "kind": "ENUM",
-                  "name": "OutputObjectType",
-                  "ofType": null
-                }
-              }
-            },
-            {
-              "defaultValue": null,
-              "description": "Specify the Coordinate reference system.",
-              "name": "crs",
-              "type": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "ENUM",
-                  "name": "CRSType",
+                  "kind": "SCALAR",
+                  "name": "String",
                   "ofType": null
                 }
               }
             }
           ],
-          "interfaces": null,
-          "kind": "INPUT_OBJECT",
-          "name": "GeoAnalysisOutputFormatInput",
-          "possibleTypes": null
+          "inputFields": null,
+          "interfaces": [],
+          "isOneOf": null,
+          "kind": "OBJECT",
+          "name": "SourceType",
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
-          "description": "An enumeration.",
+          "description": null,
           "enumValues": [
             {
               "deprecationReason": null,
               "description": null,
               "isDeprecated": false,
-              "name": "SHP"
+              "name": "PENDING"
             },
             {
               "deprecationReason": null,
               "description": null,
               "isDeprecated": false,
-              "name": "QGIS_PRJ"
+              "name": "RUNNING"
             },
             {
               "deprecationReason": null,
               "description": null,
               "isDeprecated": false,
-              "name": "QGIS_AND_GPKG"
+              "name": "SUCCESS"
             },
             {
               "deprecationReason": null,
               "description": null,
               "isDeprecated": false,
-              "name": "GPKG"
+              "name": "ERROR"
             }
           ],
           "fields": null,
           "inputFields": null,
           "interfaces": null,
+          "isOneOf": null,
           "kind": "ENUM",
-          "name": "OutputObjectType",
-          "possibleTypes": null
+          "name": "Status",
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
-          "description": "An enumeration.",
+          "description": null,
           "enumValues": [
             {
               "deprecationReason": null,
               "description": null,
               "isDeprecated": false,
-              "name": "EPSG_4326"
+              "name": "WIND"
             },
             {
               "deprecationReason": null,
               "description": null,
               "isDeprecated": false,
-              "name": "EPSG_25832"
+              "name": "SOLAR"
             },
             {
               "deprecationReason": null,
               "description": null,
               "isDeprecated": false,
-              "name": "EPSG_25833"
+              "name": "NOT_DEFINED"
             },
             {
               "deprecationReason": null,
               "description": null,
               "isDeprecated": false,
-              "name": "EPSG_3035"
+              "name": "HYDROGEN"
             },
             {
               "deprecationReason": null,
               "description": null,
               "isDeprecated": false,
-              "name": "EPSG_5243"
+              "name": "BATTERY_STORAGE"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "DATA_CENTER"
             }
           ],
           "fields": null,
           "inputFields": null,
           "interfaces": null,
+          "isOneOf": null,
           "kind": "ENUM",
-          "name": "CRSType",
-          "possibleTypes": null
+          "name": "TemplateEnergyType",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": [
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "PLANNED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "APPROVED"
+            },
+            {
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "NOT_DEFINED"
+            }
+          ],
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "ENUM",
+          "name": "TemplatePlanStatus",
+          "possibleTypes": null,
+          "specifiedByURL": null
+        },
+        {
+          "description": null,
+          "enumValues": null,
+          "fields": null,
+          "inputFields": null,
+          "interfaces": null,
+          "isOneOf": null,
+          "kind": "SCALAR",
+          "name": "UUID",
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
           "description": "A GraphQL Schema defines the capabilities of a GraphQL server. It exposes all available types and directives on the server, as well as the entry points for query, mutation, and subscription operations.",
@@ -1436,7 +4675,7 @@
             {
               "args": [],
               "deprecationReason": null,
-              "description": "If this server support subscription, the type that subscription operations will be rooted at.",
+              "description": "If this server supports subscription, the type that subscription operations will be rooted at.",
               "isDeprecated": false,
               "name": "subscriptionType",
               "type": {
@@ -1446,7 +4685,24 @@
               }
             },
             {
-              "args": [],
+              "args": [
+                {
+                  "defaultValue": "false",
+                  "deprecationReason": null,
+                  "description": null,
+                  "isDeprecated": false,
+                  "name": "includeDeprecated",
+                  "type": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "Boolean",
+                      "ofType": null
+                    }
+                  }
+                }
+              ],
               "deprecationReason": null,
               "description": "A list of all directives supported by this server.",
               "isDeprecated": false,
@@ -1472,9 +4728,11 @@
           ],
           "inputFields": null,
           "interfaces": [],
+          "isOneOf": null,
           "kind": "OBJECT",
           "name": "__Schema",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
           "description": "The fundamental unit of any GraphQL Schema is the type. There are many kinds of types in GraphQL as represented by the `__TypeKind` enum.\n\nDepending on the kind of a type, certain fields describe information about that type. Scalar types provide no information beyond a name, description and optional `specifiedByURL`, while Enum types provide their values. Object and Interface types provide the fields they describe. Abstract types, Union and Interface, provide the Object types possible at runtime. List and NonNull types compose other types.",
@@ -1536,7 +4794,9 @@
               "args": [
                 {
                   "defaultValue": "false",
+                  "deprecationReason": null,
                   "description": null,
+                  "isDeprecated": false,
                   "name": "includeDeprecated",
                   "type": {
                     "kind": "SCALAR",
@@ -1607,7 +4867,9 @@
               "args": [
                 {
                   "defaultValue": "false",
+                  "deprecationReason": null,
                   "description": null,
+                  "isDeprecated": false,
                   "name": "includeDeprecated",
                   "type": {
                     "kind": "SCALAR",
@@ -1638,7 +4900,9 @@
               "args": [
                 {
                   "defaultValue": "false",
+                  "deprecationReason": null,
                   "description": null,
+                  "isDeprecated": false,
                   "name": "includeDeprecated",
                   "type": {
                     "kind": "SCALAR",
@@ -1676,13 +4940,27 @@
                 "name": "__Type",
                 "ofType": null
               }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "isOneOf",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Boolean",
+                "ofType": null
+              }
             }
           ],
           "inputFields": null,
           "interfaces": [],
+          "isOneOf": null,
           "kind": "OBJECT",
           "name": "__Type",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
           "description": "An enum describing what kind of type a given `__Type` is.",
@@ -1739,9 +5017,11 @@
           "fields": null,
           "inputFields": null,
           "interfaces": null,
+          "isOneOf": null,
           "kind": "ENUM",
           "name": "__TypeKind",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
           "description": "Object and Interface types are described by a list of Fields, each of which has a name, potentially a list of arguments, and a return type.",
@@ -1779,7 +5059,9 @@
               "args": [
                 {
                   "defaultValue": "false",
+                  "deprecationReason": null,
                   "description": null,
+                  "isDeprecated": false,
                   "name": "includeDeprecated",
                   "type": {
                     "kind": "SCALAR",
@@ -1857,9 +5139,11 @@
           ],
           "inputFields": null,
           "interfaces": [],
+          "isOneOf": null,
           "kind": "OBJECT",
           "name": "__Field",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
           "description": "Arguments provided to Fields or Directives and the input fields of an InputObject are represented as Input Values which describe their type and optionally a default value.",
@@ -1952,9 +5236,11 @@
           ],
           "inputFields": null,
           "interfaces": [],
+          "isOneOf": null,
           "kind": "OBJECT",
           "name": "__InputValue",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
           "description": "One possible value for a given Enum. Enum values are unique values, not a placeholder for a string or numeric value. However an Enum value is returned in a JSON response as a string.",
@@ -2019,9 +5305,11 @@
           ],
           "inputFields": null,
           "interfaces": [],
+          "isOneOf": null,
           "kind": "OBJECT",
           "name": "__EnumValue",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
           "description": "A Directive provides a way to describe alternate runtime execution and type validation behavior in a GraphQL document.\n\nIn some cases, you need to provide options to alter GraphQL's execution behavior in ways field arguments will not suffice, such as conditionally including or skipping a field. Directives provide this by describing additional information to the executor.",
@@ -2099,7 +5387,9 @@
               "args": [
                 {
                   "defaultValue": "false",
+                  "deprecationReason": null,
                   "description": null,
+                  "isDeprecated": false,
                   "name": "includeDeprecated",
                   "type": {
                     "kind": "SCALAR",
@@ -2129,13 +5419,43 @@
                   }
                 }
               }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "isDeprecated",
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Boolean",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "args": [],
+              "deprecationReason": null,
+              "description": null,
+              "isDeprecated": false,
+              "name": "deprecationReason",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
             }
           ],
           "inputFields": null,
           "interfaces": [],
+          "isOneOf": null,
           "kind": "OBJECT",
           "name": "__Directive",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         },
         {
           "description": "A Directive can be adjacent to many parts of the GraphQL language, a __DirectiveLocation describes one such possible adjacencies.",
@@ -2253,14 +5573,22 @@
               "description": "Location adjacent to an input object field definition.",
               "isDeprecated": false,
               "name": "INPUT_FIELD_DEFINITION"
+            },
+            {
+              "deprecationReason": null,
+              "description": "Location adjacent to a directive definition.",
+              "isDeprecated": false,
+              "name": "DIRECTIVE_DEFINITION"
             }
           ],
           "fields": null,
           "inputFields": null,
           "interfaces": null,
+          "isOneOf": null,
           "kind": "ENUM",
           "name": "__DirectiveLocation",
-          "possibleTypes": null
+          "possibleTypes": null,
+          "specifiedByURL": null
         }
       ]
     }
