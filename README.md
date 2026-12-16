@@ -94,6 +94,120 @@ The result lists the analyses this run started and downloaded, and which of the 
 
 `sync()` uses process-wide state (the options, the configuration and the journal), so do not call it from two threads at the same time. Analyses that stay `PENDING` or `RUNNING` are not timed out by the client.
 
+## Layer changelog
+
+Nefino records each change of a layer: renamed, added and removed attributes, changed data types, a changed geometry type, a renamed layer and more. The changelog command shows these changes for a time range. It only reads the changelog: it starts and downloads no analyses and changes none of the files that the sync uses to track its state.
+
+```bash
+nefino-geosync --changelog --since 2026-11-01
+```
+
+| Flag | Meaning |
+| --- | --- |
+| `--changelog` | Only fetch and show the layer changelog. No sync. |
+| `--since ISO_TIME` | Start of the time range, e.g. `2026-11-01` or `2026-11-01T08:00:00+01:00`. A time without an offset is UTC. Default: the last successful sync run; without one, `--since` is required. |
+| `--until ISO_TIME` | End of the time range. Default: now. |
+| `--breaking-only` | Only entries with a breaking change. |
+| `--kinds KIND [KIND ...]` | Only entries with a change of these kinds (see below). Not case-sensitive. |
+| `--layer-ids ID [ID ...]` | Only entries of the layers with these IDs. |
+
+`--app-dir`, `--non-interactive` and `--verbose` work as in a sync. The filters select entries: an entry that matches is shown with all its changes, also with the changes that do not match the filter.
+
+```
+📋 Found 2 layer change(s) since 2026-11-01T00:00:00+00:00 (2 with breaking changes):
+  📦 Layer 'wind_suitable_areas_wind_power_density' (ID 18935, cluster: soil)
+      Timestamp: 2026-11-12 09:15:02.120000+00:00
+      ⚠️  BREAKING  LAYER_RENAMED: 'wind_suitable_areas_wind_power_density_ge_215_w_m2' → 'wind_suitable_areas_wind_power_density'
+
+  📦 Layer 'civil_radar' (ID 360, cluster: aviation)
+      Timestamp: 2026-11-10 14:00:00+00:00
+      ⚠️  BREAKING  ATTRIBUTE_RENAMED 'radar_type': 'type' → 'radar_type'
+      ⚠️  BREAKING  ATTRIBUTE_TYPE_CHANGED 'range_km': string → float
+      ATTRIBUTE_ADDED 'name' (string)
+```
+
+### Changes
+
+Each entry of the changelog belongs to one layer and has a list of changes. Each change has a kind:
+
+| Kind | Breaking | `attribute` | `before` | `after` |
+| --- | --- | --- | --- | --- |
+| `LAYER_ADDED` | no | | | |
+| `LAYER_REMOVED` | yes | | | |
+| `LAYER_RENAMED` | yes | | old layer name | new layer name |
+| `CLUSTER_CHANGED` | no | | old cluster name | new cluster name |
+| `ATTRIBUTE_ADDED` | no | attribute name | | data type |
+| `ATTRIBUTE_REMOVED` | yes | removed attribute name | data type | |
+| `ATTRIBUTE_RENAMED` | yes | new attribute name | old attribute name | new attribute name |
+| `ATTRIBUTE_TYPE_CHANGED` | yes, except `text` ↔ `string` | attribute name | old data type | new data type |
+| `GEOMETRY_TYPE_CHANGED` | yes | | old geometry type | new geometry type |
+| `DATA_UPDATED` | no | | | |
+| `REGIONS_ADDED` | no | | | added places |
+| `REGIONS_REMOVED` | yes | | removed places | |
+
+- A change is **breaking** when it can break an import of the layer data, e.g. into your own database. The Nefino API decides this.
+- `replaced_by` of an `ATTRIBUTE_REMOVED` change names the attributes that replace the removed attribute, e.g. when `adresse` was split into `strasse` and `ort`.
+- `LAYER_ADDED` and `LAYER_REMOVED` also occur when your account gets or loses access to a layer.
+- The **layer ID** never changes, also when the layer is renamed. Use it to match a layer across renames.
+- For some entries, mostly older ones, the changes are unknown (`changes` is `null` in the JSON file). These entries are shown as before, with their changed fields, when the attributes, the name or the cluster of the layer changed.
+
+### Files
+
+When there are entries, the command writes two files with the same content to the output folder: `layer_changelog_<YYYYmmdd_HHMMSS>.csv` and `layer_changelog_<YYYYmmdd_HHMMSS>.json`. The entries are sorted from newest to oldest.
+
+The CSV file has one row for each change, so an entry with three changes gives three rows. An entry with unknown changes gives one row with empty values in the columns from `kind` on. The columns are:
+
+`timestamp, layer_name, cluster_name, action, changed_fields, attributes, layer_id, kind, breaking, attribute, before, after, replaced_by`
+
+`breaking` is `true` or `false`. `changed_fields`, `attributes` and `replaced_by` hold their values separated by `, `. `layer_name`, `cluster_name` and `attributes` are the state of the layer after the change.
+
+The JSON file is a list of entries:
+
+```json
+[
+  {
+    "timestamp": "2026-11-10T14:00:00+00:00",
+    "layer_id": 360,
+    "layer_name": "civil_radar",
+    "cluster_id": 3,
+    "cluster_name": "aviation",
+    "action": "updated",
+    "changed_fields": ["attributes", "last_update"],
+    "attributes": ["name", "radar_type", "range_km"],
+    "update_type": "attribute_datatype",
+    "region_action": null,
+    "affected_places": null,
+    "changes": [
+      {"kind": "ATTRIBUTE_RENAMED", "breaking": true, "attribute": "radar_type", "before": "type", "after": "radar_type", "replaced_by": null},
+      {"kind": "ATTRIBUTE_TYPE_CHANGED", "breaking": true, "attribute": "range_km", "before": "string", "after": "float", "replaced_by": null}
+    ]
+  }
+]
+```
+
+### Changelog in a sync
+
+Each sync also checks the changelog since the last successful sync run, logs the changes and writes the same two files. It does not show entries that only have `DATA_UPDATED` changes, because the sync downloads updated data itself.
+
+The CSV file of a sync had one row for each entry and the columns `timestamp` to `attributes`. It now has one row for each change, and the new columns follow at the end. `changed_fields` now holds all changed fields of the entry.
+
+When a layer was renamed, the sync downloads it again under its new name and logs a warning with the layer ID, the old name and the new name. The files of the old name are kept; the warning lists them, so you can delete them once you no longer need them. If the old name is in `skip_layers` of your configuration, put the new name there to keep skipping the layer.
+
+### From Python
+
+```python
+from datetime import datetime, timezone
+from nefino_geosync import fetch_layer_changelog
+
+entries = fetch_layer_changelog(since=datetime(2026, 11, 1, tzinfo=timezone.utc), breaking_only=True)
+for entry in entries:
+    for change in entry['changes'] or []:
+        if change['kind'] == 'ATTRIBUTE_RENAMED':
+            print(f"Layer {entry['layer_id']}: rename column {change['before']} to {change['after']}")
+```
+
+`fetch_layer_changelog(since, until, breaking_only, kinds, layer_ids, app_dir)` takes the same options as the command and returns the entries as a list of dicts with the keys of the JSON file; `timestamp` is a `datetime`. It writes no file, never prompts and raises errors instead of exiting. Like `sync()`, it uses process-wide state.
+
 ## Requirements
 
 - Python 3.11 or newer (3.11, 3.12 and 3.13 are tested)

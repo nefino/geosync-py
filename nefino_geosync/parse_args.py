@@ -1,6 +1,12 @@
 import argparse
 from .options import SyncOptions
+from .schema import LayerChangeKind
+from datetime import datetime
 from typing import List, Optional
+
+# Flags that only make sense with --changelog, and flags of a sync that --changelog cannot be combined with
+CHANGELOG_FILTERS = {'since': '--since', 'until': '--until', 'breaking_only': '--breaking-only', 'kinds': '--kinds', 'layer_ids': '--layer-ids'}
+SYNC_ONLY_FLAGS = {'configure': '--configure', 'resume': '--resume', 'join': '--join', 'federal_states': '--federal-states'}
 
 
 def parse_args(argv: Optional[List[str]] = None) -> SyncOptions:
@@ -17,4 +23,21 @@ def parse_args(argv: Optional[List[str]] = None) -> SyncOptions:
     parser.add_argument('--federal-states', nargs='+', metavar='NUTS_CODE', help='Only start analyses for these federal states, given as NUTS codes (e.g. DE1 DE2, see https://de.wikipedia.org/wiki/NUTS:DE).')
     parser.add_argument('--app-dir', help='Directory for the configuration and the journal of downloaded analyses, instead of the default app directory.')
     parser.add_argument('--non-interactive', dest='interactive', action='store_false', help='Never prompt and raise errors instead of printing them and exiting, e.g. when running as an automated job. Requires an existing configuration.')
-    return SyncOptions(**vars(parser.parse_args(argv)))
+    parser.add_argument('--changelog', action='store_true', help='Only fetch and show the layer changelog, and save it as CSV and JSON files in the output folder. No analyses are started or downloaded.')
+    parser.add_argument('--since', type=datetime.fromisoformat, metavar='ISO_TIME', help='With --changelog: start of the time range, e.g. 2026-11-01 or 2026-11-01T08:00:00+01:00 (UTC without an offset). Default: the last successful sync run.')
+    parser.add_argument('--until', type=datetime.fromisoformat, metavar='ISO_TIME', help='With --changelog: end of the time range. Default: now.')
+    parser.add_argument('--breaking-only', action='store_true', help='With --changelog: only entries with a change that can break an import of the layer data.')
+    parser.add_argument('--kinds', nargs='+', type=str.upper, choices=LayerChangeKind.__choices__, metavar='KIND', help=f'With --changelog: only entries with a change of these kinds (not case-sensitive): {", ".join(LayerChangeKind.__choices__)}.')
+    parser.add_argument('--layer-ids', nargs='+', type=int, metavar='ID', help='With --changelog: only entries of the layers with these IDs.')
+    args = parser.parse_args(argv)
+    if args.changelog:
+        conflicts = [flag for name, flag in SYNC_ONLY_FLAGS.items() if getattr(args, name)]
+        if not args.wait:
+            conflicts.append('--no-wait')
+        if conflicts:
+            parser.error(f'--changelog only shows the layer changelog and cannot be combined with {", ".join(conflicts)}')
+    else:
+        filters = [flag for name, flag in CHANGELOG_FILTERS.items() if getattr(args, name)]
+        if filters:
+            parser.error(f'{", ".join(filters)} can only be used together with --changelog')
+    return SyncOptions(**vars(args))

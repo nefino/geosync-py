@@ -151,6 +151,15 @@ class Journal:
             self.layer_changes[layer] = timestamp
             self.save_layer_changes()
 
+    def forget_layer(self, layer: str) -> None:
+        """Removes a layer name from the journal, e.g. after a rename, so its old files do not count as current."""
+        if layer in self.layer_last_updates:
+            del self.layer_last_updates[layer]
+            self.save_layer_last_updates()
+        if layer in self.layer_changes:
+            del self.layer_changes[layer]
+            self.save_layer_changes()
+
     def has_unsynced_change(self, layer: str, state: str) -> bool:
         """Checks if the layer has a relevant changelog entry that is newer than its files in the state."""
         return layer in self.layer_changes and self.is_newer_than_saved(layer, state, self.layer_changes[layer])

@@ -5,10 +5,10 @@ you can use this client to interact with the API directly.
 
 from .config import Config
 from .graphql_errors import check_errors
-from .schema import GeoAnalysisInput, PlaceTypeGeo, schema
+from .schema import GeoAnalysisInput, schema
 from sgqlc.endpoint.http import HTTPEndpoint
 from sgqlc.operation import Operation
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 
 def get_client(api_host: str = 'https://api.nefino.li') -> HTTPEndpoint:
@@ -74,7 +74,6 @@ def local_availability_operation(
             # you need to give each copy a unique alias
             __alias__=f'regionalLayers_{state}',
             place_id=state,
-            place_type=PlaceTypeGeo('FEDERAL_STATE_GEO'),
         )
         regional_layers.name()
         regional_layers.last_update()
@@ -121,24 +120,48 @@ def fetch_analyses(client: HTTPEndpoint) -> List[Any]:
     return (operation + data).analysis_metadata
 
 
-def layer_changelog_operation(timestamp_start: str = None) -> Operation:
-    """Builds an operation to get layer changelog entries."""
+def layer_changelog_operation(
+    timestamp_start: Optional[str] = None,
+    timestamp_end: Optional[str] = None,
+    layer_ids: Optional[List[int]] = None,
+    breaking_only: bool = False,
+    kinds: Optional[List[str]] = None,
+) -> Operation:
+    """Builds an operation to get layer changelog entries with their typed changes."""
     operation = Operation(schema.Query)
 
-    # Build the input object for the changelog query
+    # Only the set values: the API treats an empty value as no filter
     changelog_input = {}
     if timestamp_start:
         changelog_input['timestampStart'] = timestamp_start
+    if timestamp_end:
+        changelog_input['timestampEnd'] = timestamp_end
+    if layer_ids:
+        changelog_input['layerIds'] = layer_ids
+    if breaking_only:
+        changelog_input['breakingOnly'] = True
+    if kinds:
+        changelog_input['kinds'] = kinds
 
     changelog = operation.layer_changelog(inputs=changelog_input)
+    changelog.layer_id()
     changelog.layer_name()
+    changelog.cluster_id()
+    changelog.cluster_name()
     changelog.timestamp()
     changelog.action()
     changelog.changed_fields()
     changelog.attributes()
-    changelog.layer_id()
     changelog.last_update()
-    changelog.cluster_name()
-    changelog.cluster_id()
+    changelog.update_type()
+    changelog.region_action()
+    changelog.affected_places()
+    changes = changelog.changes()
+    changes.kind()
+    changes.breaking()
+    changes.attribute()
+    changes.before()
+    changes.after()
+    changes.replaced_by()
 
     return operation

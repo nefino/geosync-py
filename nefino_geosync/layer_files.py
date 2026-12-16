@@ -11,6 +11,8 @@ from typing import Dict, List, NamedTuple, Optional, Tuple
 
 FILE_NAME_PATTERN = re.compile(r'(?P<layer>^.*?)(?P<buffer>__[0-9]+m)?(?P<ext>\..{3,4}$)')
 STATE_DIR_PATTERN = re.compile(r'^DE[1-9A-G]$')
+# Folder in the output directory with the joined files of all federal states
+JOINED_DIR_NAME = 'joined'
 
 # All files that belong to one layer in the given output format. The first one is the main file.
 EXTENSIONS: Dict[str, Tuple[str, ...]] = {
